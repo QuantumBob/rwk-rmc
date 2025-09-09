@@ -3,13 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch",
-    "sass": "sass --no-source-map src/scss:dist/css",
+    "sass": "sass --no-source-map styles/:styles/",
     "sass:watch": "sass --no-source-map --watch src/scss:dist/css",
-    "build tsc and sass": "tsc --project tsconfig.json && sass --no-source-map src/scss:dist/css",
-    "build tsc: no sourcemaps and sass": "tsc --project tsconfig.no-sourcemaps.json && sass --no-source-map src/scss:dist/css",
-    "watch tsc and sass": "tsc --watch && sass --no-source-map --watch src/scss:dist/css",
     "lint": "eslint . --ext .ts,.tsx, .mts"
   },
   "type": "module",
@@ -17,8 +12,16 @@
   "author": "",
   "license": "ISC",
   "description": "",
-  "include": ["dist/module/rmc.mjs", "../../foundry/client/client.mjs", "../../foundry/client/global.d.mts", "../../foundry/common/primitives/global.d.mts"],
   "typeAcquisition": {
-    "include": ["jquery"]
-  }
+    "include": [
+      "jquery"
+    ]
+  },
+  "include": [
+    "./module/rmc.mjs",
+    "../foundry/client/client.mjs",
+    "../foundry/client/global.d.mts",
+    "../foundry/common/primitives/global.d.mts",
+    "./module/global.d.ts"
+  ]
 }
